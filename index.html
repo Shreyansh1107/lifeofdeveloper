@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Life of a Developer</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;600;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="theme-intro">
+  <div id="cursor-dot"></div>
+  <div id="cursor-follower"></div>
+
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <h2 class="loader-text" id="loader-status">Compiling dependencies<span class="loader-dots"></span></h2>
+    </div>
+  </div>
+
+  <div id="canvas-3d-background"></div>
+  <div id="vfx-overlay" class="vfx-overlay"></div>
+  <div id="toast-container"></div>
+
+  <div id="main-ui" class="ui-container" style="opacity: 0;">
+
+    <div class="top-bar glass-panel">
+      <div class="journey-tracker">
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="scroll-progress"></div>
+        </div>
+        <div class="tracker-labels">
+          <span class="active">Beginner</span>
+          <span>Confused</span>
+          <span>Broken</span>
+          <span>Caffeinated</span>
+          <span>Pro</span>
+        </div>
+        <div class="funny-status" id="funny-status">"Whoa, I center a div!"</div>
+      </div>
+      <div class="ui-controls">
+        <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Bulletproof Flex Wrapper for Bottom Dock -->
+    <div class="bottom-dock-wrapper">
+      <div class="bottom-dock glass-panel gradient-border">
+        <div class="stress-meter-horizontal">
+          <label for="stress-slider">Stress: <span id="stress-value">0%</span></label>
+          <input type="range" id="stress-slider" min="0" max="100" value="0">
+        </div>
+        <div class="dock-divider"></div>
+        <div class="effects-dock">
+          <span class="dock-title">EVENTS:</span>
+          <button id="btn-learn-css" class="effect-btn hover-bounce">CSS Break</button>
+          <button id="btn-learn-js" class="effect-btn hover-bounce">JS Alert</button>
+          <button id="btn-deadline" class="effect-btn hover-bounce text-pink">Deadline</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dev-avatar" class="dev-avatar glass-panel">
+      <div class="avatar-box"><span id="avatar-emoji">😄</span></div>
+      <div class="avatar-msg" id="avatar-msg">Hello World!</div>
+    </div>
+  </div>
+
+  <main style="opacity: 0;" id="main-content">
+    <section id="hero" class="fullscreen reveal" data-theme="theme-intro" data-cursor="default">
+      <div class="content z-10">
+        <h1 class="glitch-text easter-hello" data-text="The Life of a Developer">The Life of a Developer</h1>
+        <div class="typing-container"><span id="typing-text"></span><span class="cursor">_</span></div>
+        <p class="subtitle letter-split">A cinematic journey from learning HTML to Debugging Hell.</p>
+        <div class="scroll-indicator">
+          <p>Scroll to Begin</p>
+          <div class="mouse">
+            <div class="wheel"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cinematic-desk z-0">
+        <div class="glow-source"></div>
+        <div class="laptop">
+          <div class="laptop-screen">
+            <div class="screen-glow"></div>
+            <div class="code-lines"></div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+        <div class="developer-silhouette"></div>
+      </div>
+    </section>
+
+    <section id="learning" class="fullscreen" data-theme="theme-learning" data-cursor="code">
+      <div class="parallax-bg layer-1" data-speed="1.5"></div>
+      <div class="content centered-content">
+        <h2 class="neon-text letter-split">Phase 1: The Honeymoon</h2>
+        <p>"Wow, I can make text bold! I'm basically a hacker."</p>
+        <div class="cards-container">
+          <div class="hover-card glass-panel gradient-border" id="card-html" data-tilt>
+            <div class="glare"></div>
+            <div class="card-icon">🏗️</div>
+            <h3>HTML</h3>
+            <p>Skeleton setup.</p>
+            <div class="funny-desc">"I am a programmer now. <code>&lt;br&gt;&lt;br&gt;</code> is layout!"</div>
+          </div>
+          <div class="hover-card glass-panel gradient-border" id="card-css" data-tilt>
+            <div class="glare"></div>
+            <div class="card-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Making things pretty.</p>
+            <div class="funny-desc">"Why is everything moving? I just changed one margin..."</div>
+          </div>
+          <div class="hover-card glass-panel gradient-border" id="card-js" data-tilt>
+            <div class="glare"></div>
+            <div class="card-icon">🧠</div>
+            <h3>JavaScript</h3>
+            <p>Adding logic.</p>
+            <div class="funny-desc">"Uncaught TypeError. WHAT?"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="debugging" class="fullscreen sticky-section" data-theme="theme-debugging" data-cursor="glitch">
+      <canvas id="rain-canvas"></canvas>
+      <div class="sticky-content content centered-content flex-center">
+        <h2 class="glitch neon-text" data-text="Phase 2: Debugging Hell">Phase 2: Debugging Hell</h2>
+        <div class="terminal glass-panel z-10 relative">
+          <div class="terminal-header"><span class="dot red"></span><span class="dot yellow"></span><span
+              class="dot green"></span><span class="title">bash -- error.log</span></div>
+          <div class="terminal-body" id="error-console">
+            <p class="comment">// Debugging since 3 hours... 🌧️</p>
+            <button id="generate-error-btn" class="glass-btn hover-bounce" style="margin: 1rem 0;">Generate
+              Error</button>
+            <div id="error-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-errors z-0">
+        <span class="err-tag parallax-err" data-speed="-1">404: Motivation not found</span>
+        <span class="err-tag parallax-err" data-speed="1.2">Missing semicolon ruined my life</span>
+      </div>
+    </section>
+
+    <section id="deadlines" class="fullscreen reveal" data-theme="theme-deadline" data-cursor="coffee">
+      <div class="content centered-content time-warp">
+        <div class="clock-icon spinning-fast" style="font-size: 5rem;">⏳</div>
+        <h2 class="neon-text blue text-shake">Phase 3: The Deadline Shift</h2>
+        <p class="text-shake">Time moves faster when the deadline is near. Production at 8 AM.</p>
+
+        <div class="coffee-station glass-panel gradient-border">
+
+          <div class="machine-setup z-10">
+            <div class="flat-coffee-machine">
+              <div class="fc-top">
+                <div class="fc-btn pulse-glow" style="background:#00f0ff;"></div>
+                <div class="fc-btn" style="background:#ff0055;"></div>
+                <div class="fc-btn" style="background:#00ff66;"></div>
+              </div>
+              <div class="fc-back"></div>
+              <div class="fc-portafilter">
+                <div class="fc-handle"></div>
+                <div class="fc-nozzle">
+                  <div class="coffee-drop-stream" id="coffee-stream"></div>
+                </div>
+              </div>
+              <!-- The Cup -->
+              <div class="fc-cup">
+                <div class="fc-cup-liquid" id="coffee-surface-3d"></div>
+              </div>
+              <div class="fc-cup-handle"></div>
+
+              <div class="fc-base">
+                <div class="fc-tray"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="coffee-controls z-10 relative"
+            style="display:flex; flex-direction:column; gap:1rem; align-items:center;">
+            <h3 style="margin:0;">Energy Level: <span id="energy-percentage">10%</span></h3>
+            <button id="drink-coffee" class="glass-btn primary bouncy hover-bounce"
+              style="font-size: 1.2rem; padding: 1rem 2rem;">Dispense Caffeine</button>
+            <p class="side-effect" id="coffee-msg">Machine is idle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion" class="fullscreen wow-section" data-theme="theme-pro" data-cursor="default">
+      <div class="blackout-screen" id="blackout">
+        <p class="slow-reveal-text" id="wow-text">You survived debugging...</p>
+      </div>
+      <div class="content centered-content final-content" id="final-ui" style="opacity: 0; transform: scale(0.9);">
+        <h2 class="success-text glitch" data-text="Deploy Successful!">Deploy Successful!</h2>
+        <p class="final-message">You survived the sprint. The code is live.</p>
+        <div class="code-snippet glass-panel gradient-border" style="margin: 2rem 0;">
+          <pre style="text-align: left; padding: 2rem; overflow-x: auto;"><code>
+<span class="keyword">function</span> <span class="method">lifeOfDeveloper</span>() {
+  <span class="keyword">while</span>(<span class="boolean">true</span>) {
+    <span class="method">eat</span>();
+    <span class="method">sleep</span>(); <span class="comment">// optional</span>
+    <span class="method">code</span>();
+    <span class="method">debug</span>();
+  }
+}
+          </code></pre>
+        </div>
+
+        <!-- 3D FLOATING TEXT REVEAL QUOTE -->
+        <div
+          style="perspective: 1000px; margin: 3rem 0 4rem 0; min-height: 80px; display: flex; justify-content: center; align-items: center;">
+          <h3 id="ending-quote"
+            style="font-family: 'Inter', sans-serif; font-size: clamp(1.5rem, 3vw, 2.5rem); font-style: italic; font-weight: 300; color: #fff; text-shadow: 0 0 20px rgba(0,240,255,0.6); margin: 0;">
+            "Every bug you fixed...<br>fixed a part of you too."</h3>
+        </div>
+
+        <button id="restart-btn" class="glass-btn primary bouncy hover-bounce" style="font-size: 1.2rem;">Restart
+          Journey</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="script.js?v=9"></script>
+</body>
+
+</html>
